@@ -1,0 +1,39 @@
+name: "LLM Cost Leak Check"
+description: "Scan code for likely expensive LLM API usage patterns and write a Markdown preflight report."
+author: "cloriselvis"
+
+branding:
+  icon: "search"
+  color: "blue"
+
+inputs:
+  path:
+    description: "File or directory to scan."
+    required: false
+    default: "."
+  output:
+    description: "Markdown report path."
+    required: false
+    default: "llm-cost-leak-report.md"
+  fail-on:
+    description: "When to fail the workflow: never, high, any."
+    required: false
+    default: "never"
+  max-findings:
+    description: "Maximum grouped rows shown in each report table. Summary counts still use the full scan."
+    required: false
+    default: "200"
+
+outputs:
+  report-path:
+    description: "Path to the generated Markdown report."
+  findings-count:
+    description: "Total raw findings count."
+  grouped-count:
+    description: "Grouped issue count."
+  high-confidence-count:
+    description: "High-confidence grouped issue count."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

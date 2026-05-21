@@ -1,0 +1,11 @@
+{
+  "name": "llm-cost-leak-action",
+  "version": "0.1.0",
+  "private": false,
+  "description": "GitHub Action that scans code for likely expensive LLM API usage patterns and writes a Markdown preflight report.",
+  "main": "dist/index.js",
+  "scripts": {
+    "local-proof": "node dist/index.js"
+  },
+  "license": "MIT"
+}

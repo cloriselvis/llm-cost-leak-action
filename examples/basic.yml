@@ -1,0 +1,26 @@
+name: LLM cost leak check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cloriselvis/llm-cost-leak-action@main
+        with:
+          path: "."
+          output: "llm-cost-leak-report.md"
+          fail-on: "never"
+          max-findings: "200"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llm-cost-leak-report
+          path: llm-cost-leak-report.md
